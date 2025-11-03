@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
+      integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"
+      integrity="sha512-P2IDYZfqSwjcSjX0BKeNhwRUH8zRPGlgcWl5n6gBLzdi4Y5/0O4zaXrtO4K9TZK6Hn1BenYpKowuCavNandERg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <style>
+      body {
+        height: 3000px;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+      }
+      .box {
+        width: 100px;
+        height: 100px;
+        background-color: orange;
+        margin: 100vh auto 0px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box"></div>
+    <script>
+      gsap.to(".box", {
+        y: -300,
+        duration: 2,
+        scrollTrigger: {
+          trigger: ".box",
+          start: "top 50%", //.box의 top과 스크롤 50% 지점이 만났을 때 시작.
+          markers: true,
+        },
+      });
+    </script>
+  </body>
+</html>
+<!--
+scrollTrigger는 gsap 플러그인
+스크롤을 기준으로 애니메이션을 할 수 있음
+
+- trigger :: 애니메이션 시작할 요소(선택자)
+- start, end :: 스크롤 시작, 끝("top center ") 
+    ==>요소(선택자)의 top부분과 브라우저의 center가 만났을 때를 말함
+-scrub :: 스크롤에 맞춰 애니메이션을 부드럽게 해줌(숫자가 클수록 부드러움,(1,2,3))
+-pin :: 해당요소(선택자)를 스크롤 중에 고정
+-markers :: true를 하면 start, end가 보임
+
+-->

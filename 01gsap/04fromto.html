@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
+      integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <style>
+      .box {
+        width: 100px;
+        height: 100px;
+        background-color: aqua;
+      }
+      ul {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+      }
+      li {
+        width: 50px;
+        height: 50px;
+      }
+      li:first-child {
+        background-color: antiquewhite;
+      }
+      li:nth-child(2) {
+        background-color: blue;
+      }
+      li:nth-child(3) {
+        background-color: yellow;
+      }
+      li:nth-child(4) {
+        background-color: green;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box"></div>
+    <ul>
+      <li></li>
+      <li></li>
+      <li></li>
+      <li></li>
+    </ul>
+    <script>
+      gsap.fromTo(
+        ".box",
+        {
+          y: 50,
+          opacity: 0,
+        },
+        {
+          delay: 0.7,
+          y: 0,
+          opacity: 1,
+          duration: 2,
+          ease: "out",
+        }
+      );
+      gsap.fromTo(
+        "li",
+        {
+          y: 50,
+          opacity: 0,
+        },
+        { y: 0, opacity: 1, duration: 1, stagger: 0.3 }
+      );
+    </script>
+  </body>
+</html>
+
+<!--
+위치관련 : x,y
+속성 : opacity,scale,scaleX,scaleY,rotation,skewX,skewY,backgroundColor,color,borderRadius,width,height, ...
+
+duration::진행시간
+dealy::지연시간
+stagger :: 실행 간격
+stagger :0.3 =>0.3초 간격으로 실행
+-->

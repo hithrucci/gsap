@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
+      integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <style>
+      /* .wrap {
+        overflow: hidden;
+        width: 200px;
+        height: 100px;
+        margin-left: 300px;
+      } */
+      .box {
+        width: 100px;
+        height: 100px;
+        background-color: red;
+        margin-left: 300px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="box"></div>
+    </div>
+    <script>
+      gsap.from(".box", {
+        opacity: 0,
+        backgroundcolor: "blue",
+        x: -100,
+        duration: 5,
+      });
+    </script>
+  </body>
+</html>

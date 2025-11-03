@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
+      integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"
+      integrity="sha512-P2IDYZfqSwjcSjX0BKeNhwRUH8zRPGlgcWl5n6gBLzdi4Y5/0O4zaXrtO4K9TZK6Hn1BenYpKowuCavNandERg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        height: 3000px;
+        background-color: #ddd;
+      }
+      ul {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+      }
+      li {
+        width: 200px;
+        border-radius: 0.8rem;
+        height: 200px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #fff;
+        font-size: 1.2rem;
+        font-weight: bold;
+        line-height: 23px;
+      }
+      section {
+        width: 100%;
+        /* min-width: 900px; */
+        margin: 1000px auto 0px;
+        text-align: center;
+      }
+      h2 {
+        font-size: 40px;
+        margin-bottom: 50px;
+        word-break: keep-all;
+      }
+      .step1 {
+        background-color: tomato;
+      }
+      .step2 {
+        background-color: turquoise;
+      }
+      .step3 {
+        background-color: orange;
+      }
+    </style>
+  </head>
+  <body>
+    <section>
+      <h2>당신의 치아를 사랑하는 가장 감각적인 공간, LU치과</h2>
+      <ul>
+        <li class="step1">늘 환자를<br />먼저 생각하는<br />LU치과</li>
+        <li class="step2">구강 건강과 <br />아름다움까지<br />LU치과</li>
+        <li class="step3">
+          소중한 건강을<br />최우선으로 생각하는<br />LU치과
+        </li>
+      </ul>
+    </section>
+
+    <script>
+      gsap.registerPlugin(ScrollTrigger);
+      gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: "ul",
+            start: "top 50%",
+            end: "bottom 80%",
+            markers: true,
+            scrub: 5,
+          },
+        })
+        .to(".step1", {
+          duration: 5,
+          rotation: 360,
+        })
+        .to(".step2", {
+          scale: 1.5,
+          duration: 1,
+        })
+        .to(".step3", {
+          x: 100,
+          duration: 1,
+        })
+        .to("ul", { opacity: 0, duration: 2 });
+    </script>
+  </body>
+</html>

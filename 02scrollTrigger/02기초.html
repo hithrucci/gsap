@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
+      integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"
+      integrity="sha512-P2IDYZfqSwjcSjX0BKeNhwRUH8zRPGlgcWl5n6gBLzdi4Y5/0O4zaXrtO4K9TZK6Hn1BenYpKowuCavNandERg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <style>
+      body {
+        height: 3000px;
+      }
+      .box1 {
+        width: 100px;
+        height: 100px;
+        background-color: orange;
+        margin: 600px auto 0px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box1"></div>
+    <script>
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.to(".box1", {
+        rotation: 360,
+        scale: 2,
+        // duration: 10,
+        scrollTrigger: {
+          trigger: ".box1",
+          start: "top 50%", //기본값 : top bottom
+          end: "bottom top", //기본값 : bottom top
+          //scrub: 3,
+          markers: true,
+        },
+      });
+    </script>
+  </body>
+</html>

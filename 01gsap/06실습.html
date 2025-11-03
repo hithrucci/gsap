@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
+      integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        text-align: center;
+        display: flex;
+        justify-content: center;
+      }
+      .btn {
+        background-color: orange;
+        color: #fff;
+        border: none;
+        font-size: 1.3rem;
+        padding: 1rem 2rem;
+        margin-top: 200px;
+        opacity: 0;
+        transform: scale(0);
+      }
+    </style>
+  </head>
+  <body>
+    <button class="btn">로그인</button>
+    <script>
+      gsap.to(".btn", {
+        opacity: 1,
+        y: -50,
+        duration: 1,
+        scale: 1.2,
+        ease: "back.out(2)",
+      });
+    </script>
+  </body>
+</html>

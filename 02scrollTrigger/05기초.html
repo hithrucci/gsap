@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
+      integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"
+      integrity="sha512-P2IDYZfqSwjcSjX0BKeNhwRUH8zRPGlgcWl5n6gBLzdi4Y5/0O4zaXrtO4K9TZK6Hn1BenYpKowuCavNandERg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+      }
+      section {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 50px;
+      }
+      .box1 {
+        background-color: antiquewhite;
+      }
+      .box2 {
+        background-color: tomato;
+        position: relative;
+      }
+      /* .box2_inner {
+        position: absolute;
+        background-color: red;
+        width: 50px;
+        height: 50px;
+        top: 500px;
+        right: 50px;
+      } */
+      .box3 {
+        background-color: rgb(36, 40, 41);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <section class="box1">section01</section>
+      <section class="box2">
+        seciton02
+        <!-- <div class="box2_inner"></div> -->
+      </section>
+      <section class="box3">section03</section>
+    </div>
+    <script>
+      gsap.registerPlugin(ScrollTrigger);
+
+      gsap.to(".box2", {
+        scrollTrigger: {
+          trigger: ".box2",
+          start: "top top",
+          end: "+=500 top", //trigger의 top에서 500px 만큼
+          pin: true,
+          markers: true,
+        },
+      });
+    </script>
+  </body>
+</html>

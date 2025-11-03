@@ -1,0 +1,187 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+ul {
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+body {
+  background-color: black;
+  height: 3000px;
+}
+
+/*visual*/
+#visual {
+  width: 100%;
+  position: relative;
+
+  transform-origin: center;
+}
+#visual img {
+  width: 100%;
+  display: block;
+  height: 100%;
+}
+#visual h2 {
+  color: #fff;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  word-break: keep-all;
+  width: 60%;
+  font-size: 5vw;
+  text-align: center;
+  opacity: 0;
+}
+#visual h2 span {
+  display: block;
+  color: #b1dd40;
+  margin-bottom: 20px;
+}
+/*container*/
+#container {
+  width: 100%;
+  word-break: keep-all;
+}
+section {
+  width: 100%;
+}
+section .inner {
+  width: 80%;
+  margin: 0px auto;
+  color: #fff;
+}
+
+/*infoProject*/
+.infoProject .inner {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.infoProject .imgBox {
+  width: 70%;
+}
+
+.infoProject .imgBox img {
+  width: 100%;
+}
+
+.infoProject .textBox {
+  width: 25%;
+}
+.infoProject .textBox .title {
+  color: #b1dd40;
+  font-weight: bold;
+  line-height: 2;
+}
+.infoProject .textBox .text {
+  margin-bottom: 30px;
+}
+
+/*concept*/
+.concept {
+  margin-top: 200px;
+  padding-bottom: 200px;
+}
+.concept ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.concept li {
+  width: 30%;
+}
+.concept li:nth-child(odd) {
+  margin-top: 200px;
+}
+.concept img {
+  width: 100%;
+}
+/*concept textBox*/
+.concept .textBox {
+  margin: 50px 0px;
+}
+.concept .textBox .title {
+  font-size: 50px;
+  color: transparent;
+  -webkit-text-stroke: 2px #b1dd40;
+}
+.concept .textBox .title strong {
+  color: #fff;
+  -webkit-text-stroke: 0px;
+}
+.concept .textBox .text {
+  margin-top: 50px;
+}
+
+/*solution*/
+.concept .solution {
+  margin-top: 200px;
+}
+
+.concept .solution li:nth-child(1) {
+  width: 32%;
+  margin-left: 20%;
+}
+.concept .solution li:nth-child(2) {
+  width: 40%;
+  margin-left: -50px;
+}
+.concept .solution li:nth-child(3) {
+  width: 70%;
+  margin-left: 10%;
+}
+
+/*커튼이미지*/
+/*before , after  이용*/
+.imgBox {
+  position: relative;
+}
+.imgBox::before {
+  content: "";
+  background-color: #b1dd40;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  z-index: 2;
+  transition: 0.8s;
+  transition-delay: 0.5s;
+}
+
+.imgBox::after {
+  content: "";
+  background-color: #000;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  z-index: 3;
+  transition: 0.8s;
+  transition-delay: 0.3s;
+}
+.imgBox.active::before {
+  height: 0;
+}
+.imgBox.active::after {
+  height: 0;
+}
+
+/*textBox p*/
+.textBox p {
+  transform: translateY(100px);
+  opacity: 0;
+  transition: 0.8s;
+}
+
+.textBox.active p {
+  transform: translateY(0px);
+  opacity: 1;
+}

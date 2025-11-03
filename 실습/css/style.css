@@ -1,0 +1,252 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+ul {
+  list-style: none;
+}
+
+body {
+  background-color: #222;
+}
+/*header*/
+header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+
+  padding: 0px 50px;
+  box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+  height: 60px;
+  box-sizing: border-box;
+  position: fixed;
+}
+/*nav*/
+nav .gnb {
+  height: 100%;
+  display: flex;
+}
+nav .gnb li {
+  width: 100px;
+  height: 100%;
+  text-align: center;
+}
+nav .gnb a {
+  display: block;
+  padding: 20px 0px;
+}
+nav .gnb li:hover {
+  background-color: black;
+  color: #fff;
+}
+
+/*section*/
+section {
+  width: 100%;
+  height: 100vh;
+  background-color: #222;
+}
+section#con01 {
+  font-size: 3vw;
+  line-height: 2;
+
+  box-sizing: border-box;
+}
+#con01 .title {
+  width: 100%;
+}
+#con01 .title img {
+  text-align: center;
+  width: 100%;
+  height: 90vh;
+  object-fit: cover;
+}
+#con01 h2 {
+  opacity: 0;
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  transform: translateX(-50%);
+  color: orange;
+  font-size: 5vw;
+}
+#con01 .bg {
+  background-size: 0%;
+  background-repeat: no-repeat;
+  background-image: linear-gradient(120deg, rgb(255, 133, 18), black);
+  border-radius: 0px 100px 100px 0px;
+}
+#con01 .mask {
+  position: absolute;
+  bottom: 50px;
+  left: 50px;
+}
+#con01 .text {
+  -webkit-text-fill-color: rgba(0, 0, 0, 0.2);
+  /*글자에 배경을 적용*/
+  -webkit-background-clip: text;
+
+  /*사이즈 이용을 위해 배경색은 그라디언트 이용*/
+  /* background-image: linear-gradient(
+            #000
+          );  */
+  background-image: linear-gradient(90deg, #fff);
+  /*0%일때는 배경색이 적용 안됨,100%일때는 배경색이 적용됨*/
+  background-size: 0%;
+  background-repeat: no-repeat;
+}
+#con02 {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 60px 60px 0px 0px;
+  box-sizing: border-box;
+  /* overflow: hidden; */
+  background-color: rgb(90, 59, 158);
+  position: sticky;
+  top: 50px;
+}
+
+.images {
+  width: 50%;
+  box-sizing: border-box;
+  text-align: center;
+}
+ul li::marker {
+  color: #fff;
+}
+.images img {
+  width: 75%;
+}
+.textWrap {
+  width: 50%;
+  padding-bottom: 16%;
+  position: relative;
+  box-sizing: border-box;
+  font-size: 20px;
+}
+.textWrap li {
+  position: relative;
+}
+.textWrap li::before {
+  position: absolute;
+  content: "";
+  background-color: #fff;
+  width: 4px;
+  height: 4px;
+  border-radius: 2px;
+  left: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.textWrap::before {
+  content: "";
+  width: 1px;
+  height: 130%;
+  background-color: rgba(255, 255, 255, 0.4);
+  position: absolute;
+  left: -30px;
+  bottom: -200px;
+}
+.textWrap h3 {
+  font-size: 54px;
+  line-height: 1;
+  margin-bottom: 40px;
+}
+.textWrap p.top {
+  margin-bottom: 24px;
+}
+.textWrap p.bottom {
+  margin-bottom: 24px;
+}
+.textWrap ul {
+  margin-left: 20px;
+  line-height: 2;
+}
+
+/*con03*/
+#con03 {
+  width: 100%;
+  height: 100vh;
+  position: sticky;
+  background-color: bisque;
+  border-radius: 60px 60px 0px 0px;
+  top: 100px;
+  overflow: hidden;
+}
+#con03 .textBox {
+  position: absolute;
+  top: 50px;
+  left: 50px;
+}
+#con03 .textBox h2 {
+  font-size: 60px;
+  position: relative;
+  margin-bottom: 50px;
+}
+#con03 .textBox p {
+  margin-left: 50px;
+}
+#con03 .textBox span {
+  display: block;
+  position: absolute;
+  width: 0%;
+  height: 3px;
+  background-color: #000;
+  top: 23%;
+  left: 180px;
+}
+
+#con03 img {
+  width: 300px;
+  height: 300px;
+  object-fit: cover;
+  display: block;
+}
+#con03 ul {
+  left: 100px;
+  top: 50%;
+  transform: translateY(-50%);
+  position: absolute;
+  display: flex;
+  gap: 10px;
+}
+#con03 li {
+  box-shadow: -5px -5px 8px rgba(255, 228, 196, 0.5),
+    5px 5px 8px rgba(0, 0, 0, 0.4);
+}
+#con03 li:nth-child(1) {
+  transform: rotate(10deg);
+}
+#con03 li:nth-child(2) {
+  transform: rotate(-13deg);
+}
+#con03 li:nth-child(3) {
+  transform: rotate(5deg);
+}
+#con03 li:nth-child(4) {
+  transform: rotate(-5deg);
+}
+#con03 li:nth-child(5) {
+  transform: rotate(13deg);
+}
+#con03 li:nth-child(6) {
+  transform: rotate(-15deg);
+}
+#con03 li:nth-child(7) {
+  transform: rotate(8deg);
+}
+
+/*con04*/
+#con04 {
+  width: 100%;
+  height: 100vh;
+  background-color: coral;
+  position: sticky;
+}

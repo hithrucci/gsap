@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
+      integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"
+      integrity="sha512-P2IDYZfqSwjcSjX0BKeNhwRUH8zRPGlgcWl5n6gBLzdi4Y5/0O4zaXrtO4K9TZK6Hn1BenYpKowuCavNandERg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+  </head>
+  <body>
+    <div id="visual">
+      <img src="img/main_visual_1.jpg" alt="" />
+      <h2>
+        <span>Our Story</span>우리의 삶이 건강해지고 당신의 비지니스가 더
+        성장하는 스토리
+      </h2>
+    </div>
+    <div id="container">
+      <section class="infoProject">
+        <div class="inner">
+          <div class="imgBox"><img src="img/sec2_bg_300.jpg" /></div>
+          <div class="textBox">
+            <p class="title">푸드서비스</p>
+            <p class="text">산업을 선도하는 혁신적 시도로 지켜옴</p>
+            <p class="title">헬스케어 솔루션</p>
+            <p class="text">식음을 넘어 고객의 건강 케어까지</p>
+            <p class="title">식자재 유통</p>
+            <p class="text">고객 F&B 비즈니스의 든든한 기반</p>
+            <p class="title">360솔루션</p>
+            <p class="text">식음 비즈니스의 성장을 돕는</p>
+          </div>
+        </div>
+      </section>
+      <section class="concept">
+        <div class="inner">
+          <ul>
+            <li class="imgBox">
+              <img src="img/frontrunner_technology_img1.png" alt="" />
+            </li>
+            <li class="imgBox">
+              <img src="img/frontrunner_technology_img2.png" alt="" />
+            </li>
+            <li class="imgBox">
+              <img src="img/frontrunner_technology_img3.png" alt="" />
+            </li>
+          </ul>
+          <div class="textBox">
+            <p class="title">
+              미래형 사내식당을 한 눈에,<br />
+              <strong>플래그십 스페이스</strong>
+            </p>
+            <p class="text">
+              미래형 사내 식당을 구현한 이곳, '플래그십 스페이스'는 삼성
+              웰스토리의 자동화, 개인화, 지능화, 솔루션을 적용해 미래 급식 운영
+              모델의 표준을 제시합니다.
+            </p>
+          </div>
+          <ul class="solution">
+            <li class="imgBox">
+              <img src="img/solution_foodservice_img1.png" alt="" />
+            </li>
+            <li class="imgBox">
+              <img src="img/solution_foodservice_img2.png" alt="" />
+            </li>
+            <li class="imgBox">
+              <img src="img/solution_foodservice_img3.png" alt="" />
+            </li>
+          </ul>
+          <div class="textBox sol">
+            <p class="title">트렌디한 미식 경험 메뉴 프로모션</p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script>
+      let vis = document.querySelector("#visual img");
+      let title = document.querySelector("#visual h2");
+      gsap.registerPlugin(ScrollTrigger);
+      gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: "#visual",
+            start: "top top",
+            end: "bottom top",
+            pin: true,
+            // markers: true,
+            scrub: 2,
+          },
+        })
+        .to(vis, { scale: 0.8, opacity: 0.4, borderRadius: "50px" }, 0)
+        .to(
+          title,
+          {
+            opacity: 1,
+          },
+          0.3
+        );
+      let boxes = document.querySelectorAll(".imgBox");
+      // console.log(boxes);
+      boxes.forEach((box) => {
+        // console.log(item);
+        ScrollTrigger.create({
+          trigger: box,
+          start: "top 60%",
+          end: "bottom 20%",
+          toggleClass: "active",
+          // markers: true,
+        });
+      });
+      gsap.to("#con01 .title img", {
+        width: "20%",
+        opacity: 0,
+        duration: 2,
+        scrollTrigger: {
+          trigger: "#con01",
+          start: "top top",
+          pin: true,
+          markers: true,
+        },
+      });
+      gsap.timeline({
+        scrollTrigger: {
+          trigger: ".infoProject .textBox",
+          start: "40% 80%",
+          end: "100% 0%",
+          toggleClass: {
+            targets: ".infoProject .textBox",
+            className: "active",
+          },
+
+          // markers: "true",
+        },
+      });
+      gsap.timeline({
+        scrollTrigger: {
+          trigger: ".concept .textBox",
+          start: "40% 80%",
+          end: "100% 0%",
+          toggleClass: {
+            targets: ".concept .textBox",
+            className: "active",
+          },
+
+          // markers: "true",
+        },
+      });
+      gsap.timeline({
+        scrollTrigger: {
+          trigger: ".sol",
+          start: "top 80%",
+          end: "100% 0%",
+          toggleClass: {
+            targets: ".sol",
+            className: "active",
+          },
+
+          markers: "true",
+        },
+      });
+    </script>
+  </body>
+</html>

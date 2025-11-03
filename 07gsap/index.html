@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+   
+     <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
+      integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"
+      integrity="sha512-P2IDYZfqSwjcSjX0BKeNhwRUH8zRPGlgcWl5n6gBLzdi4Y5/0O4zaXrtO4K9TZK6Hn1BenYpKowuCavNandERg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+  <link rel="stylesheet" href="style2.css">
+  </head>
+  <body>
+    <div id="container">
+      <section class="con01">
+        <div class="textBox">
+          <p class="title">ScrollTrigger</p>
+          <p class="txt">실전! 웹사이트 제작</p>
+        </div>
+      </section>
+      <section class="gallery">
+        <div class="inner">
+          <div class="textBox">
+            <h2>Clone<span>Coding</span></h2>
+            <p class="txt">클론코딩 결과물입니다</p>
+            <ul>
+              <li><a href="#">SPC</a></li>
+              <li><a href="#">SPC</a></li>
+              <li><a href="#">SPC</a></li>
+              <li><a href="#">SPC</a></li>
+            </ul>
+          </div>
+          <ul class="imgBox">
+            <li class="img1 upBox"><img src="../img/img1.jpg" /></li>
+            <li class="img2 upBox"><img src="../img/img2.jpg" /></li>
+            <li class="img3 upBox"><img src="../img/img3.jpg" /></li>
+            <li class="img4 upBox"><img src="../img/img4.jpg" /></li>
+          </ul>
+        </div>
+      </section>
+      <section class="con03">
+        <div class="textBox">
+          <h2>thank you</h2>
+        </div>
+      </section>
+    </div>
+     <script>
+       gsap.registerPlugin(ScrollTrigger);
+    let upBox = document.querySelectorAll(".upBox")
+      gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: ".gallery",
+            start: "top top",
+            end: "+=400% bottom",
+            scrub: 4,
+            pin: true,
+            // markers: true,
+          },
+        })
+        .fromTo(upBox, {y:"400px",opacity:0}, {y:0,opacity:1,stagger:4});
+    </script>
+  </body>
+</html>

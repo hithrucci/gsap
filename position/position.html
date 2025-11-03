@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        height: 3000px;
+      }
+      div {
+        width: 100px;
+        height: 100px;
+        background-color: #ccc;
+        margin: 0px;
+      }
+      .box2 {
+        position: relative;
+        left: 100px;
+      }
+      .box3 {
+        position: sticky;
+        left: 0px;
+        background-color: #ff0;
+        top: 0px;
+      }
+      ul {
+        list-style: none;
+        width: 300px;
+        height: 100px;
+        background-color: orange;
+        position: fixed;
+        right: 0px;
+        top: 50%;
+      }
+      li {
+        background-color: red;
+        position: absolute;
+        right: 0px;
+        top: 0px;
+      }
+      p {
+        background-color: red;
+        position: fixed;
+        left: 0px;
+        top: 0px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box1">box1</div>
+    <div class="box2">box2</div>
+    <div class="box3">box3</div>
+    <ul>
+      <li>박스</li>
+    </ul>
+    <p>내용입니다.</p>
+  </body>
+</html>
+<!--
+position은 5가지가 있음
+static, relative, absolute, fixed, sticky
+
+relative :: 원래의 위치를 기준으로 이동
+absolute :: 부모를 기준으로 이동, 부모는 relative,absolute,fixed가 될 수 있음, 부모 선언을 하지 않으면 body가 자동으로 부모가 됨
+fixed :: 스크롤을 해도 같은 위치에 고정시킴, body가 기준이 됨
+sticky :: relative와 fixed의 혼합, 스크롤을 했을 때, relative로 있다가 어느 지점이 되면 fixed로 바뀜
+
+-->

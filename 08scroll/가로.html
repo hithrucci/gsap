@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="jquery-3.7.1.min.js"></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/jquery-simplyscroll/2.1.1/jquery.simplyscroll.min.js"
+      integrity="sha512-i8BU+cmsrlyKOPFSCdO4x4wHXvjg6YIXy6K/PsPL0/3F89ccSgk06wDBP5FTyiGDzVNADQhal1dA1DHH2JB0Rw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+      }
+      ul {
+        list-style: none;
+      }
+      .list,
+      .list2 {
+        display: flex;
+      }
+      .list li .list2 li {
+        width: 300px;
+        height: 200px;
+        flex-shrink: 0;
+
+        /*display:flex하면 부모 크기에 자식크기를 맞춤, 무시하려면 flex-shrink:0;*/
+      }
+      .list li img,
+      .list2 li img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .simply-scroll-clip {
+        width: 100%;
+        overflow: hidden;
+        transform: rotate(5deg);
+        border-top: 3px solid black;
+        border-bottom: 3px solid black;
+        filter: drop-shadow(3px 3px 3px black);
+      }
+      section {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100vh;
+      }
+    </style>
+  </head>
+  <body>
+    <section>
+      <ul class="list">
+        <li><img src="img/pic1.jpg" /></li>
+        <li><img src="img/pic2.jpg" /></li>
+        <li><img src="img/pic3.jpg" /></li>
+        <li><img src="img/pic4.jpg" /></li>
+        <li><img src="img/pic4.jpg" /></li>
+        <li><img src="img/img_5terre.jpg" /></li>
+        <li><img src="img/img_manarola.jpg" /></li>
+        <li><img src="img/img_monterosso.jpg" /></li>
+        <li><img src="img/img_vernazza.jpg" /></li>
+      </ul>
+
+      <ul class="list2">
+        <li><img src="img/pic1.jpg" /></li>
+        <li><img src="img/pic2.jpg" /></li>
+        <li><img src="img/pic3.jpg" /></li>
+        <li><img src="img/pic4.jpg" /></li>
+        <li><img src="img/pic4.jpg" /></li>
+        <li><img src="img/img_5terre.jpg" /></li>
+        <li><img src="img/img_manarola.jpg" /></li>
+        <li><img src="img/img_monterosso.jpg" /></li>
+        <li><img src="img/img_vernazza.jpg" /></li>
+      </ul>
+    </section>
+    <script>
+      $(function () {
+        $(".list").simplyScroll({
+          speed: 3,
+          pauseOnHover: false,
+          pauseOnTouch: false,
+          direction: "backWards",
+        });
+        $(".list2").simplyScroll({
+          speed: 3,
+          pauseOnHover: false,
+          pauseOnTouch: false,
+        });
+      });
+    </script>
+  </body>
+</html>

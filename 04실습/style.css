@@ -1,0 +1,90 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+ul {
+  list-style: none;
+}
+
+section {
+  height: 100vh;
+  background-color: #000;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/*con01*/
+.con01 h2 {
+  font-size: 120px;
+  -webkit-text-stroke: 2px orange;
+  color: transparent;
+  text-transform: uppercase;
+}
+.con01 li {
+  width: 250px;
+  height: 350px;
+  background-color: pink;
+  border-radius: 20px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+  font-weight: bold;
+  opacity: 0;
+}
+.con01 .card1 {
+  background-color: orange;
+  transform: translate(-50%, -50%) rotate(-3deg);
+}
+.con01 .card2 {
+  background-color: gold;
+  transform: translate(-50%, -50%) rotate(-15deg);
+}
+.con01 .card3 {
+  background-color: lightcoral;
+  transform: translate(-50%, -50%) rotate(8deg);
+}
+.con01 .card4 {
+  background-color: lightblue;
+  transform: translate(-50%, -50%) rotate(-5deg);
+}
+.con01 .card5 {
+  background-color: lightseagreen;
+  transform: translate(-50%, -50%) rotate(3deg);
+}
+
+/*con02*/
+.con02 {
+  position: relative;
+}
+.con02 h2 {
+  font-size: 120px;
+  -webkit-text-stroke: 2px orange;
+  color: transparent;
+  text-transform: uppercase;
+}
+.con02 ul {
+  width: 70%;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  transform: translate(-50%);
+}
+.con02 li {
+  width: calc(100% / 4 - 7.5px);
+
+  background-color: gold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 280px;
+  border-radius: 2rem;
+}

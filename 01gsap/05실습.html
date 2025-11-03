@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
+      integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        height: 100vh;
+        background-color: lightblue;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+      }
+      .title {
+        margin-bottom: 0.9rem;
+      }
+      .txt {
+        font-size: 1.3rem;
+        color: #555;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box">
+      <h1 class="title">한국 2000년대 발라드 명곡 노래모음</h1>
+      <p class="txt">산들 - 너 때문이야(금주를 부탁해)</p>
+    </div>
+    <script>
+      gsap.from(".title", {
+        x: -200,
+        opacity: 0,
+        duration: 2,
+        ease: "back.out",
+      });
+      gsap.from(".txt", {
+        y: 50,
+        opacity: 0,
+        duration: 2,
+        delay: 1,
+      });
+    </script>
+  </body>
+</html>
+<!--
+gsap.to("선택자",{
+
+
+})
+
+-->

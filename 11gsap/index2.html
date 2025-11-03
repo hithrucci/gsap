@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+      }
+      section {
+        width: 100%;
+        height: 100vh;
+        background-color: #222;
+      }
+      section.con02 {
+        background-color: orange;
+        font-size: 5vw;
+        line-height: 2;
+        padding: 50px 0px;
+        box-sizing: border-box;
+      }
+
+      /*con02*/
+      .con02 .bg {
+        display: inline-block;
+        width: 10px;
+        height: 50px;
+        background-color: #222;
+        border-radius: 0px 100px 100px 0px;
+      }
+
+      .con02 .text {
+        -webkit-text-fill-color: rgba(0, 0, 0, 0.2);
+        /*글자에 배경을 적용*/
+        -webkit-background-clip: text;
+        display: block;
+        width: 100%;
+
+        /*사이즈 이용을 위해 배경색은 그라디언트 이용*/
+        /* background-image: linear-gradient(
+            #000
+          );  */
+        background-image: linear-gradient(90deg, #ff0080, #00bfff);
+        /*0%일때는 배경색이 적용 안됨,100%일때는 배경색이 적용됨*/
+        background-size: 0%;
+        background-repeat: no-repeat;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="con01"></section>
+    <section class="con02">
+      <div class="mask">
+        <!--글자는 인라인 요소로-->
+
+        <span class="bg">
+          <span class="text1 text"> 첫번쨰줄 ABCD </span>
+          <span class="text2 text"> 두번쨰줄 ABCD </span>
+          <span class="text3 text"> 세번쨰줄 ABCD </span>
+        </span>
+      </div>
+    </section>
+    <section class="con03"></section>
+    <script>
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.to(".con02 .text", {
+        "background-size": "100% ",
+        scrollTrigger: {
+          trigger: ".con02",
+          start: "0% 50%",
+          end: "100% 60%",
+          scrub: 2,
+          markers: true,
+        },
+      });
+
+      gsap.to(
+        ".con02 .bg",
+
+        {
+          "background-size": "300% ",
+          scrollTrigger: {
+            trigger: ".con02",
+            start: "0% 50%",
+            end: "100% 60%",
+            scrub: 2,
+            markers: true,
+          },
+        }
+      );
+    </script>
+  </body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
+      integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"
+      integrity="sha512-P2IDYZfqSwjcSjX0BKeNhwRUH8zRPGlgcWl5n6gBLzdi4Y5/0O4zaXrtO4K9TZK6Hn1BenYpKowuCavNandERg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+  </head>
+  <body>
+    <section></section>
+    <section class="con02">
+      <div class="title">
+        <p class="my">My</p>
+        <p class="work">Work</p>
+      </div>
+      <ul class="worklist">
+        <li>
+          <a href="#">
+            <div class="imgBox">
+              <img src="../img/img1.jpg" alt="" />
+            </div>
+            <div class="textBox">
+              <h3>Site name</h3>
+              <div class="info">
+                <p>UI/UX Design</p>
+                <p>2025</p>
+              </div>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <div class="imgBox">
+              <img src="../img/img2.jpg" alt="" />
+            </div>
+            <div class="textBox">
+              <h3>Site name</h3>
+              <div class="info">
+                <p>UI/UX Design</p>
+                <p>2025</p>
+              </div>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <div class="imgBox">
+              <img src="../img/img3.jpg" alt="" />
+            </div>
+            <div class="textBox">
+              <h3>Site name</h3>
+              <div class="info">
+                <p>UI/UX Design</p>
+                <p>2025</p>
+              </div>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <div class="imgBox">
+              <img src="../img/img4.jpg" alt="" />
+            </div>
+            <div class="textBox">
+              <h3>Site name</h3>
+              <div class="info">
+                <p>UI/UX Design</p>
+                <p>2025</p>
+              </div>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <div class="imgBox">
+              <img src="../img/img5.jpg" alt="" />
+            </div>
+            <div class="textBox">
+              <h3>Site name</h3>
+              <div class="info">
+                <p>UI/UX Design</p>
+                <p>2025</p>
+              </div>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <div class="imgBox">
+              <img src="../img/img6.jpg" alt="" />
+            </div>
+            <div class="textBox">
+              <h3>Site name</h3>
+              <div class="info">
+                <p>UI/UX Design</p>
+                <p>2025</p>
+              </div>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <section></section>
+    <script>
+      gsap.registerPlugin(ScrollTrigger);
+      gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: ".con02",
+            start: "0% 100%",
+            end: "0% 20%",
+            // markers: "ture",
+            scrub: 2,
+          },
+        })
+        .fromTo(
+          ".con02 .my",
+          {
+            x: "-100%",
+          },
+          { x: "0%" },
+          0
+        )
+        .fromTo(".con02 .work", { x: "100%" }, { x: "0%" }, 0);
+      gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: ".worklist",
+            start: "0% 100%",
+            end: "0% 20%",
+            scrub: 2,
+            // markers: "true",
+          },
+        })
+        .to(
+          "body",
+          {
+            backgroundColor: "#000",
+            color: "#fff",
+          },
+          0
+        )
+        .to(
+          ".con02 .title",
+          {
+            position: "fixed",
+            left: 0,
+            top: 0,
+            width: "100%",
+          },
+          0
+        );
+      gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: ".worklist",
+            start: "90% 100%",
+            end: "100% 100%",
+            scrub: 2,
+            // markers: "true",
+          },
+        })
+        .to(".con02 .my", {
+          x: "-100%",
+        })
+        .to(
+          ".con02 .work",
+
+          {
+            x: "100%",
+          },
+          0
+        );
+    </script>
+  </body>
+</html>

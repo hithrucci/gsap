@@ -1,0 +1,123 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+ul {
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+/*con01, con03*/
+section.con01,
+section.con03 {
+  width: 100%;
+  height: 100vh;
+  background-color: #222;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/*con01*/
+section.con01 .title {
+  color: tomato;
+  font-size: 7vw;
+  margin-bottom: 1rem;
+}
+section.con01 .txt {
+  font-size: 4vw;
+  letter-spacing: -2px;
+}
+
+/*con03*/
+section.con03 h2 {
+  font-size: 7vw;
+  text-transform: uppercase;
+}
+/*gallery*/
+section.gallery {
+  background-color: orangered;
+  color: #fff;
+height:100vh;
+position:relative
+
+}
+section.gallery .inner {
+  width: 70%;
+  margin: 0px auto;
+  display: flex;
+  justify-content: space-between;
+position:absolute;
+top:50%;
+transform: translateY(-50%);
+left:20%;
+}
+section.gallery .inner .textBox {
+  width: 45%;
+}
+section.gallery .inner .textBox h2 {
+  font-size: 3vw;
+}
+section.gallery .inner .textBox h2 span {
+  font-style: italic;
+  font-size: 4vw;
+  display: block;
+  margin-bottom: 1rem;
+}
+section.gallery .inner .textBox .txt {
+  font-size: 1.7vw;
+  margin-bottom: 2rem;
+}
+section.gallery .inner .textBox ul {
+  margin-left: 3rem;
+}
+section.gallery .inner .textBox ul li {
+  font-size: 1.5vw;
+  line-height: 2; /*글자 크기의 2배*/
+  position: relative;
+}
+section.gallery .inner .textBox ul li::before {
+  top: 50%;
+  transform: translateY(-50%);
+  left: -20px;
+  position: absolute;
+  content: "";
+  width: 10px;
+  height: 2px;
+  background-color: #fff;
+}
+
+/*imgBox*/
+section.gallery .inner .imgBox {
+  width: 50%;
+  position: relative;
+}
+section.gallery .inner .imgBox li {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  left: 0px;
+  top: 50%;
+}
+section.gallery .inner .imgBox li img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+section.gallery .inner .imgBox li.img1 img {
+  transform: translateY(-50%) rotate(5deg);
+}
+section.gallery .inner .imgBox li.img2 img {
+  transform: translateY(-50%) rotate(-7deg);
+}
+section.gallery .inner .imgBox li.img3 img {
+  transform: translateY(-50%) rotate(-10deg);
+}
+section.gallery .inner .imgBox li.img4 img {
+  transform: translateY(-50%) rotate(8deg);
+}

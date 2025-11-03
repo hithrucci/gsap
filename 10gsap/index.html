@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
+      integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"
+      integrity="sha512-P2IDYZfqSwjcSjX0BKeNhwRUH8zRPGlgcWl5n6gBLzdi4Y5/0O4zaXrtO4K9TZK6Hn1BenYpKowuCavNandERg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <section class="con01"></section>
+    <section class="con02">
+      <div class="textBox">
+        <h2>요리 초보 가이드</h2>
+        <p>요리 초보라면? 이것부터 보세요</p>
+      </div>
+      <ul>
+        <li><img src="img/122807947wmxz.jpg" alt="" /></li>
+        <li><img src="img/143484265gqnl.jpg" alt="" /></li>
+        <li><img src="img/153833541fseo.jpg" alt="" /></li>
+        <li><img src="img/154187882vjzy.jpg" alt="" /></li>
+        <li><img src="img/156589176roxn.jpg" alt="" /></li>
+        <li><img src="img/164393262axve.jpg" alt="" /></li>
+        <li><img src="img/165922472eupo.jpg" alt="" /></li>
+      </ul>
+    </section>
+    <section class="con03"></section>
+    <script>
+      gsap.registerPlugin(ScrollTrigger);
+      let list = document.querySelectorAll(".con02 li");
+      //   let list = gsap.utils.toArray(".con02 li");
+      console.log(list);
+      gsap.to(list, {
+        xPercent: -400, //x축으로 왼쪽방향 400%만큼 이동
+        scrollTrigger: {
+          trigger: ".con02",
+          start: "top top",
+          end: "+=2000",
+          pin: true,
+          scrub: 2,
+          markers: true,
+        },
+      });
+    </script>
+  </body>
+</html>

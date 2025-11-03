@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
+      integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"
+      integrity="sha512-P2IDYZfqSwjcSjX0BKeNhwRUH8zRPGlgcWl5n6gBLzdi4Y5/0O4zaXrtO4K9TZK6Hn1BenYpKowuCavNandERg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script src="../js/jquery-3.7.1.min.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="container">
+      <section class="con01">
+        <h2>section01</h2>
+        <ul>
+          <li class="card1">Card1</li>
+          <li class="card2">Card2</li>
+          <li class="card3">Card3</li>
+          <li class="card4">Card4</li>
+          <li class="card5">Card5</li>
+        </ul>
+      </section>
+      <section class="con02">
+        <h2>section02</h2>
+        <ul>
+          <li>Card1</li>
+          <li>Card2</li>
+          <li>Card3</li>
+          <li>Card4</li>
+        </ul>
+      </section>
+    </div>
+    <script>
+      gsap.registerPlugin(ScrollTrigger);
+      gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: ".con01",
+            start: "100% 100%",
+            end: "bottom 50%",
+            scrub: 3,
+            // markers: true,
+            pin: true,
+          },
+        })
+        .fromTo(
+          ".con01 .card1",
+          {
+            y: 400,
+          },
+          { y: 0, opacity: 1 }
+        )
+        .fromTo(
+          ".con01 .card2",
+          {
+            y: 400,
+          },
+          { y: 0, opacity: 1 }
+        )
+        .fromTo(
+          ".con01 .card3",
+          {
+            y: 400,
+          },
+          { y: 0, opacity: 1 }
+        )
+        .fromTo(
+          ".con01 .card4",
+          {
+            y: 400,
+          },
+          { y: 0, opacity: 1 }
+        )
+        .fromTo(
+          ".con01 .card5",
+          {
+            y: 400,
+          },
+          { y: 0, opacity: 1 }
+        )
+        .to(".con01 li", {
+          rotation: 0,
+        })
+        .to(".con01 li", {
+          opacity: 0,
+          y: -300,
+        });
+
+      gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: ".con02 ul",
+            start: "top 85%",
+            end: "90% 88%",
+            markers: true,
+            scrub: 3,
+          },
+        })
+        .to("section", {
+          backgroundColor: "#eee",
+          duration: 5,
+        })
+        .to(".con02 h2", {
+          color: "#000",
+        })
+        .to(".con02", {
+          color: "#000",
+        })
+        .from(".con02 li:nth-child(1)", { y: 50, opacity: 0 }, 0)
+        .from(".con02 li:nth-child(2)", { y: 50, opacity: 0 }, 0.5)
+        .from(".con02 li:nth-child(3)", { y: 50, opacity: 0 }, 1)
+        .from(".con02 li:nth-child(4)", { y: 50, opacity: 0 }, 1.5);
+    </script>
+  </body>
+</html>
